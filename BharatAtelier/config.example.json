@@ -1,0 +1,8 @@
+{
+  "tesseract_cmd": "C:\\Program Files\\Tesseract-OCR\\tesseract.exe",
+  "tessdata_dir": "C:\\Users\\YOUR_USERNAME\\AppData\\Local\\BharatAtelier\\tessdata",
+  "languages": "eng+hin",
+  "ollama_url": "http://localhost:11434",
+  "ollama_model": "qwen2.5:1.5b",
+  "use_ollama": true
+}

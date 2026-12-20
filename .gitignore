@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+build/
+dist/
+invoices/
+output/
+config.json
+.env

@@ -1,0 +1,27 @@
+name: Build Windows installer
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: 'x64'
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+      - name: Build application and installer
+        shell: pwsh
+        run: .\BharatAtelier\build_windows.ps1
+      - name: Publish installer to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: BharatAtelier/dist/BharatAtelier-Setup-1.0.0.exe
+          generate_release_notes: true
